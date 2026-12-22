@@ -1,0 +1,15 @@
+{
+  "files.encoding": "utf8",
+  "java.debug.settings.vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+  "java.test.config": {
+    "name": "UTF-8",
+    "encoding": "UTF-8",
+    "vmArgs": [
+      "-Dfile.encoding=UTF-8",
+      "-Dstdout.encoding=UTF-8",
+      "-Dstderr.encoding=UTF-8"
+    ]
+  },
+  "java.test.defaultConfig": "UTF-8",
+  "jdk.runConfig.vmOptions": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+}
