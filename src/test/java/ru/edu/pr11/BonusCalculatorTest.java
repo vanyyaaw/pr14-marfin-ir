@@ -57,8 +57,8 @@ class BonusCalculatorTest {
     @DisplayName("Граница рейтинга 4 и 5")
     void ratingBoundary() { assertEquals(15000,bonus(100000,80,4,2),0.01); assertEquals(20000,bonus(100000,80,5,2),0.01); }
     @Test
-    @DisplayName("Сложение коэффициентов (допвопрос №2)")
-    void rateCompositionTest() { assertEquals(17600,bonus(80000,80,5,6),0.01); System.out.println("Допвопрос №2: 100000 * (0.15 + 0.05 + 0.02) = 22000; вариант 29 -> 20000"); assertEquals(20000,bonus(100000,80,5,6),0.01); }
+    @DisplayName("Сложение коэффициентов")
+    void rateCompositionTest() { assertEquals(17600,bonus(80000,80,5,6),0.01); assertEquals(20000,bonus(100000,80,5,6),0.01); }
     @Test
     @DisplayName("Независимость тестов")
     void testOrderIndependenceTest() { double first=bonus(100000,80,4,2); bonus(100000,100,5,6); assertEquals(first,bonus(100000,80,4,2),0.01); }

@@ -19,8 +19,6 @@ addParameterizedBoundaryTest(double salary, double expected) — парамет�
 
 22 модульных проверок + 18 строк CSV.
 
-№2: при salary=100000, kpi=80, rating=5, years=6 ставка 0.15+0.05+0.02=0.22. Сумма 22000 до лимита, итог 20000 по варианту 29. rateCompositionTest также проверяет 17600 при salary=80000.
-
 ## Материалы
 
 - [DECISIONS.md](DECISIONS.md)
