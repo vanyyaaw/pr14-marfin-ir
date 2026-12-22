@@ -57,8 +57,21 @@ class BonusCalculatorTest {
     @DisplayName("Граница рейтинга 4 и 5")
     void ratingBoundary() { assertEquals(15000,bonus(100000,80,4,2),0.01); assertEquals(20000,bonus(100000,80,5,2),0.01); }
     @Test
-    @DisplayName("Сложение коэффициентов")
-    void rateCompositionTest() { assertEquals(17600,bonus(80000,80,5,6),0.01); assertEquals(20000,bonus(100000,80,5,6),0.01); }
+    @DisplayName("Сложение коэффициентов (допвопрос №2)")
+    void rateCompositionTest() {
+        EmployeePerformance employee = new EmployeePerformance(100000, 80, 5, 6);
+        BonusCalculator calculator = new BonusCalculator();
+
+        double calculatedBonus = calculator.calculateBeforeLimit(employee);
+        double finalBonus = calculator.calculate(employee);
+
+        assertEquals(22000.0, calculatedBonus, 0.01);
+        assertEquals(20000.0, finalBonus, 0.01);
+        assertEquals(17600.0, bonus(80000, 80, 5, 6), 0.01);
+
+        System.out.printf(java.util.Locale.US, "Премия до ограничения: %.2f руб.%n", calculatedBonus);
+        System.out.printf(java.util.Locale.US, "Премия по варианту 29: %.2f руб.%n", finalBonus);
+    }
     @Test
     @DisplayName("Независимость тестов")
     void testOrderIndependenceTest() { double first=bonus(100000,80,4,2); bonus(100000,100,5,6); assertEquals(first,bonus(100000,80,4,2),0.01); }

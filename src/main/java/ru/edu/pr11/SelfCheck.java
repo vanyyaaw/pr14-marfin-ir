@@ -33,7 +33,17 @@ public class SelfCheck {
         test("15 KPI больше 100",()->rejected(()->bonus(100000,101,4,2)));
         test("16 Граничные значения KPI",()->{expect(15000,bonus(100000,80.01,4,2));expect(15000,bonus(100000,100,4,2));});
         test("17 Недопустимое числовое значение",()->rejected(()->bonus(100000,Double.NaN,4,2)));
-        test("18 Сумма коэффициентов без ограничения",()->expect(17600,bonus(80000,80,5,6)));
+        test("18 Сложение коэффициентов (допвопрос №2)", () -> {
+            EmployeePerformance employee = new EmployeePerformance(100000, 80, 5, 6);
+            BonusCalculator calculator = new BonusCalculator();
+            double calculatedBonus = calculator.calculateBeforeLimit(employee);
+            double finalBonus = calculator.calculate(employee);
+            expect(22000, calculatedBonus);
+            expect(20000, finalBonus);
+            expect(17600, bonus(80000, 80, 5, 6));
+            System.out.printf(Locale.US, "Премия до ограничения: %.2f руб.%n", calculatedBonus);
+            System.out.printf(Locale.US, "Премия по варианту 29: %.2f руб.%n", finalBonus);
+        });
         test("A1 Премия выше максимума",()->expect(20000,bonus(200000,80,5,6)));
         test("A2 Премия ниже максимума",()->expect(19999.8,bonus(99999,80,5,2)));
         test("B1 Премия ровно 20 000",()->expect(20000,bonus(100000,80,5,2)));
