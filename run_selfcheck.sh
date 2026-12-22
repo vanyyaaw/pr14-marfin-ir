@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p build
+if [ -n "${JAVA_HOME:-}" ]; then
+  "$JAVA_HOME/bin/javac" -encoding UTF-8 -d build src/main/java/ru/edu/pr11/*.java
+  "$JAVA_HOME/bin/java" -Dfile.encoding=UTF-8 -cp build ru.edu.pr11.SelfCheck "$@"
+else
+  javac -encoding UTF-8 -d build src/main/java/ru/edu/pr11/*.java
+  java -Dfile.encoding=UTF-8 -cp build ru.edu.pr11.SelfCheck "$@"
+fi

@@ -1,0 +1,4 @@
+digraph G {
+graph [bgcolor="white", pad=0.25, fontname="Arial", rankdir=TB]; node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EDF4FA", color="#34536D"]; edge [fontname="Arial", fontsize=10, color="#34536D"];
+rankdir=TB; Employee [shape=record,label="{EmployeePerformance «record»|salary: double\lkpiPercent: double\lrating: int\lyears: int\l}"]; Calculator [shape=record,label="{BonusCalculator|- MAX_BONUS = 20000\l|+ calculate(p): double\l}"]; Tests [shape=record,label="{BonusCalculatorTest|negativeSalaryMustBeRejected()\lboundaryAtEightyPercent()\lrateCompositionTest()\ltestOrderIndependenceTest()\laddParameterizedBoundaryTest(...)\lдругие граничные и негативные тесты\l}"]; SelfCheck [shape=record,label="{SelfCheck|+ main(args): void\l- unit(): void\l- csv(path): void\l}"]; Calculator->Employee[label="использует"]; Tests->Calculator[label="JUnit 5",style=dashed]; SelfCheck->Calculator[label="проверяет",style=dashed];
+}
